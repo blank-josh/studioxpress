@@ -1,73 +1,250 @@
-# Welcome to your Lovable project
+# 🎙️ Podcast Planner Application
 
-## Project info
+A comprehensive podcast production platform that integrates recording, planning, scheduling, and AI-powered scripting capabilities to streamline the entire podcast creation workflow from ideation to publication.
 
-**URL**: https://lovable.dev/projects/b836ec36-8008-492b-a00e-90591b9bbcb1
+## ✨ Features
 
-## How can I edit this code?
+### 📊 **Dashboard**
+- Real-time analytics and metrics
+- Episode status tracking with progress indicators
+- Upcoming tasks with priority levels
+- Quick navigation to all sections
+- Performance insights and statistics
 
-There are several ways of editing your application.
+### 📋 **Planning Board**
+- Drag-and-drop episode management
+- Visual workflow tracking (Ideas → Scripting → Recording → Editing)
+- Interactive episode cards with guest info and dates
+- Priority indicators and status management
+- Add/Edit/Delete episodes with comprehensive forms
 
-**Use Lovable**
+### 🤖 **AI Script Generator**
+- AI-powered script generation with customizable parameters
+- Multiple script styles (conversational, educational, interview, storytelling)
+- Tone and audience targeting
+- Script history with version management
+- Export functionality (copy, download)
+- Regeneration capabilities for multiple variations
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/b836ec36-8008-492b-a00e-90591b9bbcb1) and start prompting.
+### 🎤 **Recording Studio**
+- Real-time audio recording with MediaRecorder API
+- Live audio level monitoring with visual feedback
+- Multi-track recording support
+- Recording controls (start, stop, pause, resume)
+- Playback functionality for recorded sessions
+- Audio settings with volume control and mute
+- Recording history with download capabilities
 
-Changes made via Lovable will be committed automatically to this repo.
+### 📅 **Schedule Management**
+- Interactive calendar with month/week/day views
+- Event management with comprehensive forms
+- Filtering and search capabilities
+- Upcoming events sidebar with quick actions
+- Event statistics and analytics
+- Drag-and-drop scheduling
 
-**Use your preferred IDE**
+### 👥 **Guest Management**
+- Comprehensive guest profiles with contact info
+- Social media integration (Twitter, LinkedIn, Website)
+- Availability tracking with timezone support
+- Past episode history with ratings
+- Search and filtering capabilities
+- Guest statistics and analytics
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### ⚙️ **Settings & Data Management**
+- Application settings (notifications, auto-save, timezone)
+- Appearance preferences (theme, default styles)
+- Data export/import functionality
+- Privacy & security information
+- Backup and restore capabilities
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## 🚀 Getting Started
 
-Follow these steps:
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Installation
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd script-cast-pro
+   ```
 
-# Step 3: Install the necessary dependencies.
-npm i
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+3. **Start the development server**
+   ```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+4. **Open your browser**
+   Navigate to `http://localhost:8080`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Build for Production
 
-**Use GitHub Codespaces**
+```bash
+npm run build
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 🛠️ Technology Stack
 
-## What technologies are used for this project?
+- **Frontend**: React 18 + TypeScript
+- **Build Tool**: Vite
+- **Styling**: Tailwind CSS + shadcn/ui
+- **Routing**: React Router
+- **State Management**: React Query + Custom Hooks
+- **Audio Processing**: MediaRecorder API + Web Audio API
+- **Drag & Drop**: @dnd-kit
+- **Date Handling**: date-fns
+- **Icons**: Lucide React
 
-This project is built with:
+## 📁 Project Structure
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```
+script-cast-pro/
+├── src/
+│   ├── components/          # Reusable UI components
+│   │   ├── Dashboard.tsx       # Enhanced dashboard
+│   │   ├── PlanningBoard.tsx   # Drag-and-drop planning
+│   │   ├── AIScriptGenerator.tsx # AI script generation
+│   │   ├── RecordingStudio.tsx # Audio recording
+│   │   ├── ScheduleCalendar.tsx # Calendar management
+│   │   ├── GuestManagement.tsx # Guest management
+│   │   └── Settings.tsx        # Application settings
+│   ├── pages/              # Page components
+│   ├── hooks/              # Custom React hooks
+│   │   └── usePodcastData.ts  # Data management hook
+│   ├── lib/                # Utility libraries
+│   │   └── storage.ts         # Local storage utilities
+│   ├── layouts/            # Layout components
+│   └── assets/             # Static assets
+├── public/                 # Public assets
+└── package.json           # Dependencies
+```
 
-## How can I deploy this project?
+## 🎯 Key Features
 
-Simply open [Lovable](https://lovable.dev/projects/b836ec36-8008-492b-a00e-90591b9bbcb1) and click on Share -> Publish.
+### **Complete Workflow Management**
+- Episode planning from idea to publication
+- Visual workflow tracking with drag-and-drop
+- Status management and progress tracking
 
-## Can I connect a custom domain to my Lovable project?
+### **AI-Powered Script Generation**
+- Customizable script parameters
+- Multiple styles and tones
+- Script history and versioning
+- Export capabilities
 
-Yes, you can!
+### **Professional Recording Studio**
+- Real-time audio recording
+- Multi-track support
+- Live audio monitoring
+- Recording history and playback
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+### **Advanced Scheduling**
+- Calendar-based episode planning
+- Event management and filtering
+- Upcoming events tracking
+- Statistics and analytics
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+### **Guest Management System**
+- Comprehensive guest profiles
+- Social media integration
+- Availability tracking
+- Past episode history
+
+### **Data Persistence**
+- Local storage with backup/restore
+- Export/import functionality
+- Auto-save capabilities
+- Data validation and error handling
+
+## 🔧 Configuration
+
+### Environment Variables
+Create a `.env` file in the root directory:
+
+```env
+VITE_APP_NAME=Podcast Planner
+VITE_APP_VERSION=1.0.0
+```
+
+### Settings
+Access the Settings page to configure:
+- Notifications preferences
+- Auto-save settings
+- Default timezone
+- Theme preferences
+- Data management options
+
+## 📱 Browser Support
+
+- Chrome 80+
+- Firefox 75+
+- Safari 13+
+- Edge 80+
+
+## 🔒 Privacy & Security
+
+- **Local Storage**: All data is stored locally in your browser
+- **No External Servers**: No data is sent to external services
+- **Audio Processing**: All audio processing happens locally
+- **Data Export**: Full control over your data with export/import
+
+## 🚀 Deployment
+
+### Vercel
+```bash
+npm run build
+# Deploy to Vercel
+```
+
+### Netlify
+```bash
+npm run build
+# Deploy to Netlify
+```
+
+### Docker
+```dockerfile
+FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+EXPOSE 3000
+CMD ["npm", "run", "preview"]
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [shadcn/ui](https://ui.shadcn.com/) for the beautiful UI components
+- [Lucide](https://lucide.dev/) for the icon library
+- [Tailwind CSS](https://tailwindcss.com/) for the styling framework
+- [React](https://reactjs.org/) for the frontend framework
+
+## 📞 Support
+
+For support, email support@podcastplanner.com or create an issue in the repository.
+
+---
+
+**Built with ❤️ for podcast creators everywhere**

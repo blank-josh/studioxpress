@@ -9,7 +9,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { LayoutDashboard, BookOpenText, Mic, CalendarDays, Sparkles } from "lucide-react";
+import { LayoutDashboard, BookOpenText, Mic, CalendarDays, Sparkles, Users, Settings } from "lucide-react";
 
 const navItems = [
   { to: "/app/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -17,6 +17,8 @@ const navItems = [
   { to: "/app/script", label: "Script Studio", icon: BookOpenText },
   { to: "/app/record", label: "Recording", icon: Mic },
   { to: "/app/schedule", label: "Schedule", icon: CalendarDays },
+  { to: "/app/guests", label: "Guests", icon: Users },
+  { to: "/app/settings", label: "Settings", icon: Settings },
 ];
 
 export default function AppSidebar() {

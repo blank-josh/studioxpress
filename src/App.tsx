@@ -11,6 +11,8 @@ import PlanningPage from "./pages/PlanningPage";
 import ScriptPage from "./pages/ScriptPage";
 import RecordingPage from "./pages/RecordingPage";
 import SchedulePage from "./pages/SchedulePage";
+import GuestPage from "./pages/GuestPage";
+import SettingsPage from "./pages/SettingsPage";
 
 const queryClient = new QueryClient();
 
@@ -29,6 +31,8 @@ const App = () => (
             <Route path="script" element={<ScriptPage />} />
             <Route path="record" element={<RecordingPage />} />
             <Route path="schedule" element={<SchedulePage />} />
+            <Route path="guests" element={<GuestPage />} />
+            <Route path="settings" element={<SettingsPage />} />
           </Route>
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
