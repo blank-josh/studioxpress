@@ -6,6 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { Slider } from "@/components/ui/slider";
 import { Mic, Square, Pause, Play, SkipBack, SkipForward, Download, Upload, Settings, Volume2, VolumeX } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import RecordingTest from "./RecordingTest";
 
 interface AudioTrack {
   id: string;
@@ -53,6 +54,27 @@ const RecordingStudio = () => {
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
+    // Check for microphone permission on component mount
+    const checkMicrophonePermission = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach(track => track.stop());
+        toast({
+          title: "Microphone Ready",
+          description: "Microphone access is available for recording.",
+        });
+      } catch (error) {
+        console.error('Microphone permission denied:', error);
+        toast({
+          title: "Microphone Access Required",
+          description: "Please allow microphone access to use the recording feature.",
+          variant: "destructive"
+        });
+      }
+    };
+
+    checkMicrophonePermission();
+
     return () => {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
@@ -68,18 +90,20 @@ const RecordingStudio = () => {
 
   const startRecording = async () => {
     try {
+      // Request microphone permission
       const stream = await navigator.mediaDevices.getUserMedia({ 
         audio: {
           echoCancellation: true,
           noiseSuppression: true,
-          autoGainControl: true
+          autoGainControl: true,
+          sampleRate: 44100
         } 
       });
       
       streamRef.current = stream;
       
       // Set up audio context for level monitoring
-      const audioContext = new AudioContext();
+      const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
       const analyser = audioContext.createAnalyser();
       const source = audioContext.createMediaStreamSource(stream);
       source.connect(analyser);
@@ -87,10 +111,25 @@ const RecordingStudio = () => {
       audioContextRef.current = audioContext;
       analyserRef.current = analyser;
       
-      // Set up MediaRecorder
-      const mediaRecorder = new MediaRecorder(stream, {
-        mimeType: 'audio/webm;codecs=opus'
-      });
+      // Set up MediaRecorder with fallback options
+      let mediaRecorder: MediaRecorder;
+      const options = [
+        { mimeType: 'audio/webm;codecs=opus' },
+        { mimeType: 'audio/webm' },
+        { mimeType: 'audio/mp4' },
+        { mimeType: 'audio/wav' }
+      ];
+      
+      for (const option of options) {
+        if (MediaRecorder.isTypeSupported(option.mimeType)) {
+          mediaRecorder = new MediaRecorder(stream, option);
+          break;
+        }
+      }
+      
+      if (!mediaRecorder!) {
+        mediaRecorder = new MediaRecorder(stream);
+      }
       
       mediaRecorderRef.current = mediaRecorder;
       audioChunksRef.current = [];
@@ -102,27 +141,40 @@ const RecordingStudio = () => {
       };
       
       mediaRecorder.onstop = () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
-        const audioUrl = URL.createObjectURL(audioBlob);
-        
-        const newSession: RecordingSession = {
-          id: Date.now().toString(),
-          startTime: new Date(),
-          duration: recordingTime,
-          tracks: tracks.map(track => ({
-            ...track,
-            audioBlob,
-            audioUrl
-          })),
-          status: 'stopped'
-        };
-        
-        setRecordings(prev => [newSession, ...prev]);
-        setRecordingSession(newSession);
-        
+        if (audioChunksRef.current.length > 0) {
+          const audioBlob = new Blob(audioChunksRef.current, { 
+            type: mediaRecorder.mimeType || 'audio/webm' 
+          });
+          const audioUrl = URL.createObjectURL(audioBlob);
+          
+          const newSession: RecordingSession = {
+            id: Date.now().toString(),
+            startTime: new Date(),
+            duration: recordingTime,
+            tracks: tracks.map(track => ({
+              ...track,
+              audioBlob,
+              audioUrl
+            })),
+            status: 'stopped'
+          };
+          
+          setRecordings(prev => [newSession, ...prev]);
+          setRecordingSession(newSession);
+          
+          toast({
+            title: "Recording Saved",
+            description: "Your recording has been saved successfully.",
+          });
+        }
+      };
+      
+      mediaRecorder.onerror = (event) => {
+        console.error('MediaRecorder error:', event);
         toast({
-          title: "Recording Saved",
-          description: "Your recording has been saved successfully.",
+          title: "Recording Error",
+          description: "An error occurred during recording.",
+          variant: "destructive"
         });
       };
       
@@ -147,7 +199,7 @@ const RecordingStudio = () => {
       console.error('Error starting recording:', error);
       toast({
         title: "Recording Failed",
-        description: "Could not access microphone. Please check permissions.",
+        description: "Could not access microphone. Please check permissions and try again.",
         variant: "destructive"
       });
     }
@@ -155,43 +207,69 @@ const RecordingStudio = () => {
 
   const stopRecording = () => {
     if (mediaRecorderRef.current && isRecording) {
-      mediaRecorderRef.current.stop();
-      setIsRecording(false);
-      setIsPaused(false);
-      
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
+      try {
+        mediaRecorderRef.current.stop();
+        setIsRecording(false);
+        setIsPaused(false);
+        
+        if (intervalRef.current) {
+          clearInterval(intervalRef.current);
+        }
+        
+        if (streamRef.current) {
+          streamRef.current.getTracks().forEach(track => track.stop());
+        }
+        
+        if (audioContextRef.current) {
+          audioContextRef.current.close();
+        }
+        
+        toast({
+          title: "Recording Stopped",
+          description: "Recording has been stopped and saved.",
+        });
+      } catch (error) {
+        console.error('Error stopping recording:', error);
+        toast({
+          title: "Error",
+          description: "Failed to stop recording properly.",
+          variant: "destructive"
+        });
       }
-      
-      if (streamRef.current) {
-        streamRef.current.getTracks().forEach(track => track.stop());
-      }
-      
-      if (audioContextRef.current) {
-        audioContextRef.current.close();
-      }
-      
-      toast({
-        title: "Recording Stopped",
-        description: "Recording has been stopped and saved.",
-      });
     }
   };
 
   const pauseRecording = () => {
     if (mediaRecorderRef.current && isRecording) {
-      if (isPaused) {
-        mediaRecorderRef.current.resume();
-        setIsPaused(false);
-        intervalRef.current = setInterval(() => {
-          setRecordingTime(prev => prev + 1);
-        }, 1000);
-      } else {
-        mediaRecorderRef.current.pause();
-        setIsPaused(true);
-        if (intervalRef.current) {
-          clearInterval(intervalRef.current);
+      try {
+        if (isPaused) {
+          mediaRecorderRef.current.resume();
+          setIsPaused(false);
+          intervalRef.current = setInterval(() => {
+            setRecordingTime(prev => prev + 1);
+          }, 1000);
+          toast({
+            title: "Recording Resumed",
+            description: "Recording has been resumed.",
+          });
+        } else {
+          mediaRecorderRef.current.pause();
+          setIsPaused(true);
+          if (intervalRef.current) {
+            clearInterval(intervalRef.current);
+          }
+          toast({
+            title: "Recording Paused",
+            description: "Recording has been paused.",
+          });
         }
+      } catch (error) {
+        console.error('Error pausing/resuming recording:', error);
+        toast({
+          title: "Error",
+          description: "Failed to pause/resume recording.",
+          variant: "destructive"
+        });
       }
     }
   };
@@ -230,17 +308,29 @@ const RecordingStudio = () => {
     const dataArray = new Uint8Array(analyser.frequencyBinCount);
     
     const updateLevels = () => {
-      if (!isRecording) return;
+      if (!isRecording || !analyserRef.current) {
+        if (animationFrameRef.current) {
+          cancelAnimationFrame(animationFrameRef.current);
+        }
+        return;
+      }
       
-      analyser.getByteFrequencyData(dataArray);
-      const average = dataArray.reduce((sum, value) => sum + value, 0) / dataArray.length;
-      const level = Math.round((average / 255) * 100);
-      
-      setTracks(prev => prev.map(track => 
-        track.id === '1' ? { ...track, level } : track
-      ));
-      
-      animationFrameRef.current = requestAnimationFrame(updateLevels);
+      try {
+        analyser.getByteFrequencyData(dataArray);
+        const average = dataArray.reduce((sum, value) => sum + value, 0) / dataArray.length;
+        const level = Math.round((average / 255) * 100);
+        
+        setTracks(prev => prev.map(track => 
+          track.id === '1' ? { ...track, level } : track
+        ));
+        
+        animationFrameRef.current = requestAnimationFrame(updateLevels);
+      } catch (error) {
+        console.error('Error monitoring audio levels:', error);
+        if (animationFrameRef.current) {
+          cancelAnimationFrame(animationFrameRef.current);
+        }
+      }
     };
     
     updateLevels();
@@ -254,14 +344,34 @@ const RecordingStudio = () => {
 
   const downloadRecording = (session: RecordingSession) => {
     if (session.tracks[0]?.audioBlob) {
-      const url = URL.createObjectURL(session.tracks[0].audioBlob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `recording-${session.id}.webm`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      try {
+        const url = URL.createObjectURL(session.tracks[0].audioBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `recording-${session.id}.webm`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        toast({
+          title: "Download Started",
+          description: "Your recording is being downloaded.",
+        });
+      } catch (error) {
+        console.error('Error downloading recording:', error);
+        toast({
+          title: "Download Failed",
+          description: "Failed to download recording.",
+          variant: "destructive"
+        });
+      }
+    } else {
+      toast({
+        title: "No Recording",
+        description: "No audio data available for this recording.",
+        variant: "destructive"
+      });
     }
   };
 
@@ -276,6 +386,11 @@ const RecordingStudio = () => {
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
+          {/* Recording Test Component */}
+          <div className="lg:col-span-3 mb-6">
+            <RecordingTest />
+          </div>
+
           {/* Main Recording Interface */}
           <Card className="lg:col-span-2 p-8 bg-gradient-card backdrop-blur-sm border-border shadow-card">
             {/* Waveform Display */}
@@ -356,20 +471,26 @@ const RecordingStudio = () => {
                 </Button>
               </div>
 
-              {/* Recording Info */}
-              <div className="text-center space-y-2">
-                <div className="text-2xl font-mono font-bold">
-                  {formatTime(recordingTime)}
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  {isRecording && (
-                    <>
-                      <div className="w-2 h-2 rounded-full bg-destructive animate-pulse" />
-                      <span>{isPaused ? 'Recording paused' : 'Recording in progress'}</span>
-                    </>
-                  )}
-                </div>
+            {/* Recording Info */}
+            <div className="text-center space-y-2">
+              <div className="text-2xl font-mono font-bold">
+                {formatTime(recordingTime)}
               </div>
+              <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                {isRecording && (
+                  <>
+                    <div className="w-2 h-2 rounded-full bg-destructive animate-pulse" />
+                    <span>{isPaused ? 'Recording paused' : 'Recording in progress'}</span>
+                  </>
+                )}
+                {!isRecording && recordingTime === 0 && (
+                  <span>Ready to record</span>
+                )}
+                {!isRecording && recordingTime > 0 && (
+                  <span>Recording stopped</span>
+                )}
+              </div>
+            </div>
             </div>
 
             {/* Track Meters */}
