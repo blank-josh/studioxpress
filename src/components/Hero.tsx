@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Mic, Sparkles, Calendar, Radio } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import heroPodcast from "@/assets/hero-podcast.jpg";
 
 const Hero = () => {
+  const navigate = useNavigate();
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background gradient */}
@@ -41,11 +43,16 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
-            <Button variant="hero" size="lg" className="gap-2">
+            <Button
+              variant="hero"
+              size="lg"
+              className="gap-2"
+              onClick={() => navigate("/app/record")}
+            >
               <Mic className="w-5 h-5" />
               Start Creating
             </Button>
-            <Button variant="outline" size="lg">
+            <Button variant="outline" size="lg" onClick={() => navigate("/app/script")}>
               Watch Demo
             </Button>
           </div>
