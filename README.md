@@ -1,173 +1,71 @@
-# 🎙️ Podcast Planner Application
+# Podcast Planner Application
 
-A comprehensive podcast production platform that integrates recording, planning, scheduling, and AI-powered scripting capabilities to streamline the entire podcast creation workflow from ideation to publication.
+A comprehensive podcast production platform for recording, planning, scheduling, and AI-powered scripting to streamline your podcast workflow.
 
-## ✨ Features
+## Features
 
-### 📊 **Dashboard**
-- Real-time analytics and metrics
-- Episode status tracking with progress indicators
-- Upcoming tasks with priority levels
-- Quick navigation to all sections
-- Performance insights and statistics
+### Dashboard
+Real-time analytics, episode status tracking, upcoming tasks, and performance insights.
 
-### 📋 **Planning Board**
-- Drag-and-drop episode management
-- Visual workflow tracking (Ideas → Scripting → Recording → Editing)
-- Interactive episode cards with guest info and dates
-- Priority indicators and status management
-- Add/Edit/Delete episodes with comprehensive forms
+### Planning Board
+Drag-and-drop episode management with visual workflow tracking from ideation to publication.
 
-### 🤖 **AI Script Generator**
-- AI-powered script generation with customizable parameters
-- Multiple script styles (conversational, educational, interview, storytelling)
-- Tone and audience targeting
-- Script history with version management
-- Export functionality (copy, download)
-- Regeneration capabilities for multiple variations
+### AI Script Generator
+Generate podcast scripts with customizable parameters, multiple styles, tone control, and export capabilities.
 
-### 🎤 **Recording Studio**
-- Real-time audio recording with MediaRecorder API
-- Live audio level monitoring with visual feedback
-- Multi-track recording support
-- Recording controls (start, stop, pause, resume)
-- Playback functionality for recorded sessions
-- Audio settings with volume control and mute
-- Recording history with download capabilities
+### Recording Studio
+Browser-based audio recording with real-time monitoring, multi-track support, and playback functionality.
 
-### 📅 **Schedule Management**
-- Interactive calendar with month/week/day views
-- Event management with comprehensive forms
-- Filtering and search capabilities
-- Upcoming events sidebar with quick actions
-- Event statistics and analytics
-- Drag-and-drop scheduling
+### Schedule Management
+Interactive calendar with event management, filtering, and scheduling capabilities.
 
-### 👥 **Guest Management**
-- Comprehensive guest profiles with contact info
-- Social media integration (Twitter, LinkedIn, Website)
-- Availability tracking with timezone support
-- Past episode history with ratings
-- Search and filtering capabilities
-- Guest statistics and analytics
+### Guest Management
+Comprehensive guest profiles with contact information, availability tracking, and episode history.
 
-### ⚙️ **Settings & Data Management**
-- Application settings (notifications, auto-save, timezone)
-- Appearance preferences (theme, default styles)
-- Data export/import functionality
-- Privacy & security information
-- Backup and restore capabilities
+### Settings
+Application configuration, data export/import, backup and restore, and privacy controls.
 
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd script-cast-pro
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**
-   ```bash
-npm run dev
-```
-
-4. **Open your browser**
-   Navigate to `http://localhost:8080`
-
-### Build for Production
+## Quick Start
 
 ```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
 npm run build
 ```
 
-## 🛠️ Technology Stack
+Navigate to `http://localhost:8080`
 
-- **Frontend**: React 18 + TypeScript
-- **Build Tool**: Vite
-- **Styling**: Tailwind CSS + shadcn/ui
-- **Routing**: React Router
-- **State Management**: React Query + Custom Hooks
-- **Audio Processing**: MediaRecorder API + Web Audio API
-- **Drag & Drop**: @dnd-kit
-- **Date Handling**: date-fns
-- **Icons**: Lucide React
+## Technology Stack
 
-## 📁 Project Structure
+- React 18 with TypeScript
+- Vite
+- Tailwind CSS with shadcn/ui
+- React Router
+- MediaRecorder API for audio
+- date-fns for date handling
+- Lucide React for icons
+
+## Project Structure
 
 ```
-script-cast-pro/
+podcast-planner/
 ├── src/
-│   ├── components/          # Reusable UI components
-│   │   ├── Dashboard.tsx       # Enhanced dashboard
-│   │   ├── PlanningBoard.tsx   # Drag-and-drop planning
-│   │   ├── AIScriptGenerator.tsx # AI script generation
-│   │   ├── RecordingStudio.tsx # Audio recording
-│   │   ├── ScheduleCalendar.tsx # Calendar management
-│   │   ├── GuestManagement.tsx # Guest management
-│   │   └── Settings.tsx        # Application settings
-│   ├── pages/              # Page components
-│   ├── hooks/              # Custom React hooks
-│   │   └── usePodcastData.ts  # Data management hook
-│   ├── lib/                # Utility libraries
-│   │   └── storage.ts         # Local storage utilities
-│   ├── layouts/            # Layout components
-│   └── assets/             # Static assets
-├── public/                 # Public assets
-└── package.json           # Dependencies
+│   ├── components/       # UI components
+│   ├── hooks/           # Custom React hooks
+│   ├── lib/             # Utilities
+│   └── layouts/         # Layout components
+├── public/              # Static assets
+└── package.json
 ```
 
-## 🎯 Key Features
-
-### **Complete Workflow Management**
-- Episode planning from idea to publication
-- Visual workflow tracking with drag-and-drop
-- Status management and progress tracking
-
-### **AI-Powered Script Generation**
-- Customizable script parameters
-- Multiple styles and tones
-- Script history and versioning
-- Export capabilities
-
-### **Professional Recording Studio**
-- Real-time audio recording
-- Multi-track support
-- Live audio monitoring
-- Recording history and playback
-
-### **Advanced Scheduling**
-- Calendar-based episode planning
-- Event management and filtering
-- Upcoming events tracking
-- Statistics and analytics
-
-### **Guest Management System**
-- Comprehensive guest profiles
-- Social media integration
-- Availability tracking
-- Past episode history
-
-### **Data Persistence**
-- Local storage with backup/restore
-- Export/import functionality
-- Auto-save capabilities
-- Data validation and error handling
-
-## 🔧 Configuration
+## Configuration
 
 ### Environment Variables
-Create a `.env` file in the root directory:
 
 ```env
 VITE_APP_NAME=Podcast Planner
@@ -175,39 +73,32 @@ VITE_APP_VERSION=1.0.0
 ```
 
 ### Settings
-Access the Settings page to configure:
-- Notifications preferences
-- Auto-save settings
-- Default timezone
-- Theme preferences
-- Data management options
 
-## 📱 Browser Support
+Configure notifications, auto-save, timezone, theme preferences, and data management through the Settings page.
+
+## Browser Support
 
 - Chrome 80+
 - Firefox 75+
 - Safari 13+
 - Edge 80+
 
-## 🔒 Privacy & Security
+## Data & Privacy
 
-- **Local Storage**: All data is stored locally in your browser
-- **No External Servers**: No data is sent to external services
-- **Audio Processing**: All audio processing happens locally
-- **Data Export**: Full control over your data with export/import
+All data is stored locally in your browser. No external servers are used. Full control over data with export/import functionality.
 
-## 🚀 Deployment
+## Deployment
 
 ### Vercel
 ```bash
 npm run build
-# Deploy to Vercel
+vercel deploy
 ```
 
 ### Netlify
 ```bash
 npm run build
-# Deploy to Netlify
+netlify deploy
 ```
 
 ### Docker
@@ -222,29 +113,13 @@ EXPOSE 3000
 CMD ["npm", "run", "preview"]
 ```
 
-## 🤝 Contributing
+## License
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+MIT License
 
-## 📄 License
+## Acknowledgments
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- [shadcn/ui](https://ui.shadcn.com/) for the beautiful UI components
-- [Lucide](https://lucide.dev/) for the icon library
-- [Tailwind CSS](https://tailwindcss.com/) for the styling framework
-- [React](https://reactjs.org/) for the frontend framework
-
-## 📞 Support
-
-For support, email support@podcastplanner.com or create an issue in the repository.
-
----
-
-**Built with ❤️ for podcast creators everywhere**
+- shadcn/ui for UI components
+- Lucide for icons
+- Tailwind CSS for styling
+- React for the framework
