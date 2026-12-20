@@ -1,52 +1,39 @@
-<div align="center">
-
 # StudioXpress
 
-### Plan, produce, and manage your podcast workflow in one workspace.
+> Plan, script, record, and organize podcast production from one workspace.
 
-A podcast production planner that brings episode planning, guest coordination, scheduling, AI-assisted scripting, and browser-based recording into a single application.
-
-[Features](#features) · [Getting Started](#getting-started) · [Tech Stack](#tech-stack) · [Project Structure](#project-structure)
-
-</div>
-
----
-
-## About
-
-StudioXpress is designed to reduce the overhead of producing a podcast. Instead of managing episode ideas, guest details, recording sessions, and publishing schedules across separate tools, creators can organize the workflow from one dashboard.
+StudioXpress is a browser-based podcast production workspace that brings episode planning, guest coordination, scheduling, script drafting, and audio recording into one React application.
 
 ## Features
 
-- **Production dashboard** — View episode progress, upcoming tasks, and production activity.
-- **Planning board** — Organize episodes visually and move work through the production workflow.
-- **AI script generator** — Draft episode scripts with configurable prompts, tone, and style.
-- **Recording studio** — Record and preview audio in the browser using the MediaRecorder API.
-- **Schedule calendar** — Manage recording sessions, deadlines, and other podcast events.
-- **Guest management** — Maintain guest profiles, contact details, availability, and episode associations.
-- **Settings and data management** — Configure application preferences and use the available export/import and backup controls.
+- **Production dashboard** — view episode progress, upcoming work, and production activity.
+- **Episode planning board** — organize ideas and track episodes through a visual workflow.
+- **AI script generator** — draft podcast scripts with configurable style and tone.
+- **Browser recording studio** — capture microphone audio with recording controls, level monitoring, playback, and downloadable recordings.
+- **Guest management** — maintain guest profiles and coordinate participation.
+- **Scheduling** — plan recording and publishing dates with a calendar interface.
+- **Settings** — configure application preferences and data controls.
 
-## Tech Stack
+> Recording requires microphone permission and browser support for the MediaRecorder and Web Audio APIs. Test audio capture in the target browser before relying on it for production sessions.
 
-| Area | Technologies |
-|---|---|
-| Frontend | React 18, TypeScript |
-| Build tool | Vite |
-| Styling and UI | Tailwind CSS, shadcn/ui, Radix UI |
-| Routing | React Router |
-| Forms and validation | React Hook Form, Zod |
-| Audio | Browser MediaRecorder API |
-| Charts and dates | Recharts, date-fns |
-| Icons | Lucide React |
+## Tech stack
 
-## Getting Started
+- React 18 and TypeScript
+- Vite
+- Tailwind CSS and shadcn/ui (Radix UI primitives)
+- React Router
+- MediaRecorder and Web Audio browser APIs
+- React Hook Form and Zod
+- date-fns and Lucide React
+
+## Getting started
 
 ### Prerequisites
 
-- Node.js (18 or later recommended)
+- Node.js (LTS recommended)
 - npm
 
-### Installation
+### Run locally
 
 ```bash
 git clone https://github.com/blank-josh/studioxpress.git
@@ -55,20 +42,19 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite in your terminal.
+Open the local URL printed by Vite.
 
-### Available Scripts
+### Available scripts
 
-| Command | Description |
-|---|---|
+| Command | Purpose |
+| --- | --- |
 | `npm run dev` | Start the development server |
 | `npm run build` | Create a production build |
-| `npm run preview` | Preview the production build |
+| `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint |
 | `npm run type-check` | Run TypeScript checks |
-| `npm run format` | Format project files with Prettier |
 
-## Project Structure
+## Project structure
 
 ```text
 src/
@@ -78,32 +64,24 @@ src/
 │   ├── GuestManagement.tsx
 │   ├── PlanningBoard.tsx
 │   ├── RecordingStudio.tsx
-│   ├── ScheduleCalendar.tsx
-│   └── Settings.tsx
+│   └── ScheduleCalendar.tsx
+├── contexts/
 ├── hooks/
 ├── layouts/
-└── lib/
-public/
+├── lib/
+└── pages/
 ```
 
-The component list above highlights the main product areas; supporting UI components and utilities are also included in the repository.
+## Configuration and privacy
 
-## Notes
+- AI script generation may require provider configuration, depending on the current implementation. No API key is included in this repository.
+- Do not commit credentials, private guest information, or personal recordings.
+- Review the browser storage behavior before using the app for sensitive production material.
 
-- Audio recording depends on browser support and microphone permission.
-- The application is a project build; verify the current implementation and browser behaviour before using it for production recording workflows.
-- Do not commit secrets or private user data to the repository.
+## Roadmap
 
-## Contributing
-
-Issues and pull requests are welcome. For substantial changes, open an issue first to discuss the proposed implementation.
+Potential improvements include persistent project storage, a tested export/import workflow, reliable multi-track capture, and end-to-end tests for recording and scheduling.
 
 ## License
 
-This project is released under the MIT License. See [LICENSE](LICENSE) if present in the repository.
-
----
-
-<div align="center">
-Built to make podcast production easier to plan and manage.
-</div>
+See the repository's license file for the applicable terms.
